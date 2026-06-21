@@ -1,0 +1,4 @@
+organizer_log.json
+.DS_Store
+__pycache__/
+*.pyc

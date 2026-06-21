@@ -1,0 +1,176 @@
+{
+  "settings": {
+    "dry_run": true,
+    "accounts": [],
+    "stop_on_first_match": true,
+    "duplicate_detection": {
+      "enabled": true,
+      "keep": "newest",
+      "action": "delete"
+    },
+    "log_file": "~/scripts/mail_organizer/organizer_log.json"
+  },
+  "folders": [
+    "Work",
+    "Personal",
+    "Newsletters",
+    "Promotions",
+    "Finance",
+    "Travel",
+    "Social",
+    "Receipts"
+  ],
+  "rules": [
+    {
+      "name": "Flag important senders",
+      "priority": 100,
+      "enabled": true,
+      "match": "any",
+      "conditions": [
+        {"type": "sender_contains", "value": "noreply@github.com"},
+        {"type": "sender_contains", "value": "security@"},
+        {"type": "sender_contains", "value": "billing@"},
+        {"type": "subject_contains", "value": "invoice"},
+        {"type": "subject_contains", "value": "password reset"},
+        {"type": "subject_contains", "value": "verify your"}
+      ],
+      "actions": [
+        {"type": "flag"}
+      ]
+    },
+    {
+      "name": "Work domain",
+      "priority": 90,
+      "enabled": true,
+      "match": "any",
+      "conditions": [
+        {"type": "domain", "value": "example.com"},
+        {"type": "domain", "value": "university.edu"},
+        {"type": "sender_contains", "value": "@company.com"}
+      ],
+      "actions": [
+        {"type": "move", "folder": "Work"}
+      ]
+    },
+    {
+      "name": "Newsletters and mailing lists",
+      "priority": 80,
+      "enabled": true,
+      "match": "any",
+      "conditions": [
+        {"type": "header_contains", "value": "List-Unsubscribe"},
+        {"type": "subject_contains", "value": "newsletter"},
+        {"type": "subject_contains", "value": "weekly digest"},
+        {"type": "subject_contains", "value": "unsubscribe"}
+      ],
+      "actions": [
+        {"type": "move", "folder": "Newsletters"}
+      ]
+    },
+    {
+      "name": "Promotions and deals",
+      "priority": 70,
+      "enabled": true,
+      "match": "any",
+      "conditions": [
+        {"type": "subject_contains", "value": "% off"},
+        {"type": "subject_contains", "value": "deal ends"},
+        {"type": "subject_contains", "value": "limited time"},
+        {"type": "subject_contains", "value": "sale"},
+        {"type": "subject_contains", "value": "promo"},
+        {"type": "sender_contains", "value": "marketing@"},
+        {"type": "sender_contains", "value": "promo@"}
+      ],
+      "actions": [
+        {"type": "move", "folder": "Promotions"}
+      ]
+    },
+    {
+      "name": "Finance and receipts",
+      "priority": 60,
+      "enabled": true,
+      "match": "any",
+      "conditions": [
+        {"type": "subject_contains", "value": "receipt"},
+        {"type": "subject_contains", "value": "order confirmation"},
+        {"type": "subject_contains", "value": "payment received"},
+        {"type": "subject_contains", "value": "statement"},
+        {"type": "sender_contains", "value": "paypal"},
+        {"type": "sender_contains", "value": "stripe"},
+        {"type": "sender_contains", "value": "bank"}
+      ],
+      "actions": [
+        {"type": "move", "folder": "Receipts"},
+        {"type": "flag"}
+      ]
+    },
+    {
+      "name": "Social notifications",
+      "priority": 50,
+      "enabled": true,
+      "match": "any",
+      "conditions": [
+        {"type": "domain", "value": "facebook.com"},
+        {"type": "domain", "value": "linkedin.com"},
+        {"type": "domain", "value": "twitter.com"},
+        {"type": "domain", "value": "x.com"},
+        {"type": "domain", "value": "instagram.com"}
+      ],
+      "actions": [
+        {"type": "move", "folder": "Social"}
+      ]
+    },
+    {
+      "name": "Travel",
+      "priority": 40,
+      "enabled": true,
+      "match": "any",
+      "conditions": [
+        {"type": "subject_contains", "value": "itinerary"},
+        {"type": "subject_contains", "value": "boarding pass"},
+        {"type": "subject_contains", "value": "flight"},
+        {"type": "sender_contains", "value": "airlines"},
+        {"type": "sender_contains", "value": "booking.com"},
+        {"type": "sender_contains", "value": "expedia"}
+      ],
+      "actions": [
+        {"type": "move", "folder": "Travel"}
+      ]
+    }
+  ],
+  "cleanup": [
+    {
+      "name": "Delete old promotions",
+      "enabled": true,
+      "mailbox": "Promotions",
+      "conditions": [
+        {"type": "date_older_than_days", "value": 90}
+      ],
+      "actions": [
+        {"type": "delete"}
+      ]
+    },
+    {
+      "name": "Archive old newsletters",
+      "enabled": true,
+      "mailbox": "Newsletters",
+      "conditions": [
+        {"type": "date_older_than_days", "value": 60}
+      ],
+      "actions": [
+        {"type": "archive"}
+      ]
+    },
+    {
+      "name": "Delete stale social notifications",
+      "enabled": false,
+      "mailbox": "Social",
+      "conditions": [
+        {"type": "date_older_than_days", "value": 30}
+      ],
+      "actions": [
+        {"type": "delete"}
+      ]
+    }
+  ]
+}
